@@ -1,0 +1,11 @@
+{
+  "name": "LethSnow — Lethbridge Snow Shoveling",
+  "short_name": "LethSnow",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0b57d0",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
