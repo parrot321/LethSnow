@@ -1,22 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-palette="glacier">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0d1117" />
+  <meta id="meta-theme" name="theme-color" content="#10141a" />
   <title>LethSnow — Lethbridge Snow Shoveling</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <script>try{document.documentElement.dataset.palette=localStorage.getItem("ls_pal")||"glacier"}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-row">
       <div class="brand">
-        <img src="icon.svg" alt="" class="brand-icon" />
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z"/></svg>
+        </span>
         <span class="brand-name">LethSnow</span>
       </div>
-      <button id="btn-new-listing" class="btn btn-primary btn-sm" type="button">+ Post</button>
+      <button id="btn-new-listing" class="btn btn-tonal btn-sm" type="button">+ Post</button>
     </div>
     <nav class="tabs" aria-label="Primary">
       <button id="nav-browse" class="tab active" type="button">Browse</button>
@@ -75,7 +78,7 @@
             <div id="acct-email" class="muted"></div>
             <div id="acct-rating" class="rating-big">No reviews yet</div>
           </div>
-          <button id="btn-acct-reviews" class="btn btn-outline btn-sm" type="button">Reviews</button>
+          <button id="btn-acct-reviews" class="btn btn-tonal btn-sm" type="button">Reviews</button>
         </div>
         <form id="acct-form" class="panel form-stack">
           <label>Display Name <input id="acct-name" type="text" maxlength="60" required /></label>
@@ -87,6 +90,16 @@
             <button id="btn-acct-signout" class="btn btn-outline" type="button">Sign Out</button>
           </div>
         </form>
+      </div>
+
+      <div class="panel theme-panel">
+        <div class="theme-label">Accent Palette</div>
+        <div id="palette-picker" class="swatches" role="group" aria-label="Material You accent palette">
+          <button class="swatch" data-pal="glacier" type="button"><span style="background:#3b71b8"></span>Glacier</button>
+          <button class="swatch" data-pal="pine" type="button"><span style="background:#2b7a57"></span>Pine</button>
+          <button class="swatch" data-pal="slate" type="button"><span style="background:#5c6370"></span>Slate</button>
+          <button class="swatch" data-pal="berry" type="button"><span style="background:#7a5194"></span>Berry</button>
+        </div>
       </div>
     </section>
   </main>
@@ -108,6 +121,6 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status"></div>
-  <script type="module" src="app.js?v=2"></script>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>

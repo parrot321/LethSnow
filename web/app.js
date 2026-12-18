@@ -8,6 +8,12 @@ const HOODS = [
   "Copperwood", "Heritage Heights", "Benton Crossing", "West Highlands"
 ];
 const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun", "After Snowfall (24h)"];
+const THEME_BG = {
+  glacier: { light: "#eff4fb", dark: "#151b22" },
+  pine: { light: "#edf6f0", dark: "#131a16" },
+  slate: { light: "#f1f3f6", dark: "#17191c" },
+  berry: { light: "#f6eff9", dark: "#1b161d" }
+};
 
 const state = {
   user: null, myProfile: null, tab: "browse", filter: "all",
@@ -31,6 +37,18 @@ function el(tag, attrs = {}, ...children) {
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
   return node;
+}
+
+const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+function applyPalette(id) {
+  const key = THEME_BG[id] ? id : "glacier";
+  document.documentElement.dataset.palette = key;
+  try { localStorage.setItem("ls_pal", key); } catch {}
+  document.querySelectorAll("#palette-picker .swatch").forEach((b) => {
+    b.classList.toggle("active", b.dataset.pal === key);
+  });
+  const meta = $("meta-theme");
+  if (meta) meta.content = darkMq.matches ? THEME_BG[key].dark : THEME_BG[key].light;
 }
 
 let toastTimer = null;
@@ -103,7 +121,7 @@ function buildListingCard(l, ownerMode) {
   if (ownerMode) {
     foot = el("div", { class: "card-foot" },
       el("div", { class: "row-gap", style: "margin-top:0" },
-        el("button", { class: "btn btn-outline btn-sm", type: "button", onclick: () => openListingModal(l) }, "Edit"),
+        el("button", { class: "btn btn-tonal btn-sm", type: "button", onclick: () => openListingModal(l) }, "Edit"),
         el("button", {
           class: "btn btn-outline btn-sm", type: "button",
           onclick: async () => {
@@ -325,7 +343,7 @@ function openListingModal(existing = null) {
     el("label", {}, "Type", typeSel),
     el("label", {}, "Side", zoneSel),
     el("label", {}, "Neighbourhood or Street", hoodInput),
-    el("div", {}, el("div", { style: "font-size:13px;font-weight:600;margin-bottom:4px" }, "Days"),
+    el("div", {}, el("div", { style: "font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:5px" }, "Days"),
       el("div", { class: "days-grid" }, ...dayChecks.map((x) => x.node))),
     el("label", {}, "Time Window", timeInput),
     el("div", { class: "form-row" }, el("label", {}, "Rate ($)", rateInput), el("label", {}, "Unit", unitSel)),
@@ -369,7 +387,7 @@ function openProfileModal(targetUid, fallbackName, listing = null) {
   const actionRow = el("div", { class: "row-gap" });
   const revList = el("div", {}, el("p", { class: "muted" }, "Loading reviews..."));
   const wrap = el("div", {},
-    el("div", { class: "panel" }, headerName, headerHood, headerRating, headerBio, actionRow),
+    el("div", { class: "panel", style: "background:var(--surface-low)" }, headerName, headerHood, headerRating, headerBio, actionRow),
     el("div", { class: "muted", style: "font-weight:700;margin-top:10px" }, "Reviews"), revList
   );
   showModal(listing ? `${listing.neighbourhood} · ${shortZone(listing.zone)}` : "Account", wrap);
@@ -386,7 +404,7 @@ function openProfileModal(targetUid, fallbackName, listing = null) {
       actionRow.append(
         el("a", { class: "btn btn-primary btn-sm", href: `sms:${phone}` }, "Text"),
         el("button", {
-          class: "btn btn-outline btn-sm", type: "button",
+          class: "btn btn-tonal btn-sm", type: "button",
           onclick: async () => {
             try { await navigator.clipboard.writeText(phone); toast("Phone copied."); }
             catch { toast(phone); }
@@ -523,6 +541,11 @@ function bindEvents() {
     document.querySelectorAll("#zone-chips .chip").forEach((c) => c.classList.remove("active"));
     btn.classList.add("active"); state.filter = btn.dataset.filter; renderBrowse();
   });
+  $("palette-picker").addEventListener("click", (e) => {
+    const btn = e.target.closest(".swatch"); if (!btn) return;
+    applyPalette(btn.dataset.pal);
+  });
+  darkMq.addEventListener("change", () => applyPalette(document.documentElement.dataset.palette));
   $("btn-acct-reviews").onclick = () => {
     if (state.user) openProfileModal(state.user.uid, $("acct-name").value.trim() || "My Profile");
   };
@@ -548,6 +571,7 @@ function bindEvents() {
 }
 
 function boot() {
+  applyPalette(document.documentElement.dataset.palette);
   bindEvents();
   if (!isConfigured) {
     const b = $("config-banner");
