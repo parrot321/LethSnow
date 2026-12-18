@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  android:layout_width="match_parent" android:layout_height="wrap_content"
+  android:orientation="vertical" android:padding="20dp">
+  <RatingBar android:id="@+id/rb_review" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center_horizontal" android:numStars="5" android:rating="5" android:stepSize="1" />
+  <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:hint="Comment (punctuality, quality, sidewalk clean?)">
+    <com.google.android.material.textfield.TextInputEditText android:id="@+id/et_review_comment" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:minLines="3" />
+  </com.google.android.material.textfield.TextInputLayout>
+</LinearLayout>

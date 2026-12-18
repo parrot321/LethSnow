@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+  <item android:id="@+id/nav_browse" android:icon="@drawable/ic_snow" android:title="Browse" />
+  <item android:id="@+id/nav_myposts" android:icon="@drawable/ic_list" android:title="My Posts" />
+  <item android:id="@+id/nav_account" android:icon="@drawable/ic_person" android:title="Account" />
+</menu>

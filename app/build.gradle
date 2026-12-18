@@ -1,0 +1,37 @@
+plugins {
+  id 'com.android.application'
+  id 'com.google.gms.google-services'
+}
+android {
+  namespace 'ca.lethbridge.snowapp'
+  compileSdk 36
+  buildToolsVersion '36.0.0'
+  defaultConfig {
+    applicationId 'ca.lethbridge.snowapp'
+    minSdk 26
+    targetSdk 36
+    versionCode 1
+    versionName '1.0.0'
+  }
+  buildTypes {
+    release {
+      minifyEnabled false
+      proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+    }
+  }
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+dependencies {
+  implementation platform('com.google.firebase:firebase-bom:35.3.0')
+  implementation 'com.google.firebase:firebase-auth'
+  implementation 'com.google.firebase:firebase-firestore'
+  implementation 'com.google.android.material:material:1.14.0'
+  implementation 'androidx.appcompat:appcompat:1.8.0'
+  implementation 'androidx.activity:activity:1.13.0'
+  implementation 'androidx.constraintlayout:constraintlayout:2.2.2'
+  implementation 'androidx.recyclerview:recyclerview:1.4.0'
+  implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+}

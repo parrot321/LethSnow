@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
+  android:layout_width="match_parent" android:layout_height="match_parent">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/colorPrimaryContainer" android:paddingHorizontal="14dp" android:paddingVertical="8dp" android:text="@string/bylaw_note" android:textAppearance="?attr/textAppearanceLabelMedium" android:textColor="?attr/colorOnPrimaryContainer" />
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:paddingHorizontal="12dp" android:paddingTop="8dp">
+      <com.google.android.material.chip.ChipGroup android:id="@+id/chip_group_zone" android:layout_width="wrap_content" android:layout_height="wrap_content" app:singleLine="true" app:singleSelection="true" app:selectionRequired="true" app:checkedChip="@+id/chip_zone_all">
+        <com.google.android.material.chip.Chip android:id="@+id/chip_zone_all" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="All" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_zone_north" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="North" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_zone_south" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="South" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_zone_west" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="West" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_only_offers" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Offers Only" />
+        <com.google.android.material.chip.Chip android:id="@+id/chip_only_requests" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Requests Only" />
+      </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout android:id="@+id/swipe_browse" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+      <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_listings" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:padding="12dp" android:paddingBottom="88dp" />
+        <TextView android:id="@+id/tv_browse_empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_gravity="center" android:gravity="center" android:padding="24dp" android:text="No active snow shoveling listings match this filter yet. Tap Post Listing to add one." android:textColor="?attr/colorOnSurfaceVariant" android:visibility="gone" />
+      </FrameLayout>
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+  </LinearLayout>
+  <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton android:id="@+id/fab_new_listing" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="bottom|end" android:layout_margin="16dp" android:text="Post Listing" app:icon="@drawable/ic_add" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

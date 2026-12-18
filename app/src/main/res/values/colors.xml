@@ -1,0 +1,13 @@
+<resources>
+  <color name="brand_primary">#0B57D0</color>
+  <color name="brand_on_primary">#FFFFFF</color>
+  <color name="brand_container">#D3E3FD</color>
+  <color name="brand_on_container">#041E49</color>
+  <color name="offer_badge_bg">#D1FAE5</color>
+  <color name="offer_badge_fg">#065F46</color>
+  <color name="req_badge_bg">#FEF3C7</color>
+  <color name="req_badge_fg">#92400E</color>
+  <color name="surface_bg">#F8FAFC</color>
+  <color name="card_stroke">#CBD5E1</color>
+  <color name="star_gold">#D97706</color>
+</resources>
