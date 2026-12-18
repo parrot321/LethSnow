@@ -3,50 +3,39 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b57d0" />
+  <meta name="theme-color" content="#0d1117" />
   <title>LethSnow — Lethbridge Snow Shoveling</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=2" />
 </head>
 <body>
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-row">
       <div class="brand">
         <img src="icon.svg" alt="" class="brand-icon" />
-        <div>
-          <div class="brand-name">LethSnow</div>
-          <div class="brand-sub">Lethbridge Snow Shoveling</div>
-        </div>
+        <span class="brand-name">LethSnow</span>
       </div>
-      <nav class="tabs" aria-label="Primary">
-        <button id="nav-browse" class="tab active" type="button">Browse</button>
-        <button id="nav-myposts" class="tab" type="button">My Posts</button>
-        <button id="nav-account" class="tab" type="button">Account</button>
-      </nav>
-      <button id="btn-header-auth" class="btn btn-outline" type="button">Log In</button>
+      <button id="btn-new-listing" class="btn btn-primary btn-sm" type="button">+ Post</button>
     </div>
+    <nav class="tabs" aria-label="Primary">
+      <button id="nav-browse" class="tab active" type="button">Browse</button>
+      <button id="nav-myposts" class="tab" type="button">My Posts</button>
+      <button id="nav-account" class="tab" type="button">Log In</button>
+    </nav>
   </header>
-
-  <div class="notice-bar">
-    <div class="container">
-      Lethbridge Bylaw: Clear sidewalks within 24h after snowfall. Independent neighbours—confirm scope, salt, and payment directly.
-    </div>
-  </div>
 
   <main class="container">
     <div id="config-banner" class="alert-box hidden"></div>
 
     <section id="view-browse">
-      <div class="toolbar">
-        <input id="search-input" type="search" placeholder="Search neighbourhood, street, or equipment..." />
+      <div class="search-row">
+        <input id="search-input" type="search" placeholder="Search area or keyword..." />
         <select id="sort-select" aria-label="Sort listings">
           <option value="newest">Newest</option>
-          <option value="price-asc">Price: Low to High</option>
-          <option value="rating-desc">Highest Rated</option>
+          <option value="price-asc">Lowest $</option>
+          <option value="rating-desc">Top Rated</option>
         </select>
-        <button id="btn-refresh-browse" class="btn btn-outline" type="button">Refresh</button>
-        <button id="btn-new-listing" class="btn btn-primary" type="button">+ Post Listing</button>
       </div>
 
       <div id="zone-chips" class="chips">
@@ -54,50 +43,44 @@
         <button class="chip" data-filter="North" type="button">North</button>
         <button class="chip" data-filter="South" type="button">South</button>
         <button class="chip" data-filter="West" type="button">West</button>
-        <button class="chip" data-filter="OFFER" type="button">Offers Only</button>
-        <button class="chip" data-filter="REQUEST" type="button">Requests Only</button>
+        <button class="chip" data-filter="OFFER" type="button">Offers</button>
+        <button class="chip" data-filter="REQUEST" type="button">Requests</button>
       </div>
 
       <div id="listings-grid" class="grid"></div>
-      <p id="browse-empty" class="empty hidden">No active listings match this filter yet.</p>
+      <p id="browse-empty" class="empty hidden">No active listings match this filter.</p>
     </section>
 
     <section id="view-myposts" class="hidden">
       <div id="myposts-auth-gate" class="panel hidden">
-        <h2>Manage Your Listings</h2>
-        <p class="muted">Sign in to post where and when you can shovel, edit rates, pause availability, or remove listings.</p>
+        <h2 class="panel-title">Your Listings</h2>
+        <p class="muted">Sign in to post, edit, pause, or delete your shoveling listings.</p>
         <button id="btn-myposts-signin" class="btn btn-primary" type="button">Log In / Sign Up</button>
       </div>
       <div id="myposts-content" class="hidden">
-        <div class="toolbar">
-          <h2 class="section-title">My Listings</h2>
-          <button id="btn-myposts-new" class="btn btn-primary" type="button">+ New Listing</button>
-        </div>
         <div id="myposts-grid" class="grid"></div>
-        <p id="myposts-empty" class="empty hidden">You have not posted any listings yet.</p>
+        <p id="myposts-empty" class="empty hidden">No listings yet. Tap + Post above to add one.</p>
       </div>
     </section>
 
     <section id="view-account" class="hidden">
       <div id="account-auth-gate" class="panel hidden">
-        <h2>Join LethSnow</h2>
-        <p class="muted">Create an account to post listings, see contact info for active listings, and leave or receive reviews.</p>
-        <button id="btn-acct-signin" class="btn btn-primary" type="button">Log In or Sign Up</button>
+        <h2 class="panel-title">Join LethSnow</h2>
+        <p class="muted">Sign in to post listings, view contact numbers, and leave reviews.</p>
+        <button id="btn-acct-signin" class="btn btn-primary" type="button">Log In / Sign Up</button>
       </div>
       <div id="account-content" class="hidden">
-        <div class="panel">
-          <div class="row-between wrap">
-            <div>
-              <div id="acct-email" class="muted"></div>
-              <div id="acct-rating" class="rating-big">No reviews yet</div>
-            </div>
-            <button id="btn-acct-reviews" class="btn btn-outline" type="button">View My Reviews</button>
+        <div class="panel row-between wrap">
+          <div>
+            <div id="acct-email" class="muted"></div>
+            <div id="acct-rating" class="rating-big">No reviews yet</div>
           </div>
+          <button id="btn-acct-reviews" class="btn btn-outline btn-sm" type="button">Reviews</button>
         </div>
         <form id="acct-form" class="panel form-stack">
           <label>Display Name <input id="acct-name" type="text" maxlength="60" required /></label>
           <label>Default Neighbourhood <input id="acct-hood" type="text" list="hood-list" maxlength="80" /></label>
-          <label>Phone Number (shown only to signed-in users) <input id="acct-phone" type="tel" maxlength="25" /></label>
+          <label>Phone (visible to signed-in users) <input id="acct-phone" type="tel" maxlength="25" /></label>
           <label>Bio / Equipment <textarea id="acct-bio" rows="3" maxlength="500" placeholder="Snowblower, wide shovel, ice melt..."></textarea></label>
           <div class="row-gap">
             <button class="btn btn-primary" type="submit">Save Profile</button>
@@ -109,7 +92,7 @@
   </main>
 
   <footer class="footer container">
-    LethSnow connects neighbours in Lethbridge, AB. Payments and property safety are arranged directly between users.
+    Lethbridge bylaw: clear sidewalks within 24h after snowfall. Confirm scope and payment directly.
   </footer>
 
   <datalist id="hood-list"></datalist>
@@ -125,7 +108,6 @@
   </div>
 
   <div id="toast" class="toast hidden" role="status"></div>
-
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=2"></script>
 </body>
 </html>
